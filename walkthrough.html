@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TVM to Kochi | Enterprise Network Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eff5ff;background:radial-gradient(ellipse at top right,#1b3058,transparent 68%),#080f20;font:1rem/1.55 system-ui,sans-serif;min-height:100vh}
+main{max-width:960px;margin:auto;padding:clamp(16px,5vw,60px)}
+small,output{color:#76efd7;letter-spacing:.09em;font:bold .85rem monospace}
+h1{font-size:clamp(2rem,6vw,4.3rem);line-height:1.05;letter-spacing:-.05em;margin:.4em 0}
+p{max-width:62ch;color:#c0cee4}a{color:#7cefd9}
+section{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0;align-items:center}
+ol{position:relative;margin:0;padding:0;list-style:none}
+li{position:relative;display:flex;gap:16px;align-items:center;min-height:60px;color:#acbedb}
+li:before{content:"";background:#101c33;border:2px solid #7186ad;border-radius:50%;width:13px;height:13px;z-index:1;flex:none}
+li:not(:last-child):after{content:"";position:absolute;left:8px;top:50%;height:100%;border-left:1px dashed #7c94bf}
+li[aria-current]{font-weight:700;color:#76efd7}li[aria-current]:before{background:#76efd7;border-color:#76efd7;box-shadow:0 0 20px #55eacc88}
+article{padding:clamp(16px,3vw,32px);border:1px solid #405779;border-radius:20px;background:#101d36}
+h2{margin:.6em 0;line-height:1.2}nav{display:flex;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;font:inherit;color:inherit;border:1px solid #6881a8;background:#1c3051;border-radius:10px;padding:10px 14px;min-height:46px}
+button:disabled{opacity:.45;cursor:default}button:first-child{background:#76efd7;color:#071633;font-weight:bold}
+:focus-visible{outline:3px solid #bfa0ff;outline-offset:3px}
+@media(max-width:660px){section{grid-template-columns:1fr;gap:10px;margin:16px 0}li{min-height:40px}button{padding:9px 11px}}
+</style>
+<main>
+<small>PACKET TRACER / PATH 01</small>
+<h1>TVM branch to Kochi HQ</h1>
+<p>Follow the physical links from a branch PC to the FTP server. This example illustrates the diagram. Packet Tracer determines whether traffic actually passes.</p>
+<section>
+<ol>
+<li>Branch PC</li><li>Branch switch</li><li>TVM router</li><li>Kochi HQ router</li><li>HQ multilayer switch</li><li>Server access switch</li><li>FTP server</li>
+</ol>
+<article>
+<div aria-live="polite" aria-atomic="true">
+<output>STEP 1 / 7</output>
+<h2>Branch PC</h2>
+<p id="note">Check the IP address, subnet mask and gateway before sending a packet.</p>
+</div>
+<nav aria-label="Path controls"><button id="play">Play</button><button id="prev">Back</button><button id="next">Next</button></nav>
+</article>
+</section>
+<a href="https://github.com/Nabeel-N-tech/Enterprise-level-Network#topology">View the original topology ↗</a>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script>
+const notes=[document.querySelector('#note').textContent,
+'Check that the PC port is up and belongs to the intended branch VLAN.',
+'Look up the route to the server subnet. Check the interface toward Kochi.',
+'Check the onward route toward the server network and the return route to TVM.',
+'Inspect the uplink and determine where traffic enters VLAN 40. The diagram alone does not identify the gateway.',
+'Confirm the FTP server port is in VLAN 40 and its MAC address is learned.',
+'Check the return gateway. A successful ping tests IP reachability. Test the FTP service separately.'];
+const nodes=[...document.querySelectorAll('li')],play=document.querySelector('#play'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let step=0,timer=null;
+function stop(){clearInterval(timer);timer=null;play.textContent=step===nodes.length-1?'Replay':'Play'}
+function show(i){
+ step=i;
+ nodes.forEach((node,k)=>{if(k===step)node.setAttribute('aria-current','step');else node.removeAttribute('aria-current')});
+ document.querySelector('output').textContent='STEP '+(step+1)+' / '+nodes.length;
+ document.querySelector('h2').textContent=nodes[step].textContent;
+ document.querySelector('#note').textContent=notes[step];
+ prev.disabled=step===0;next.disabled=step===nodes.length-1;
+ if(next.disabled)stop();
+ if(window.gsap&&!motion.matches){
+ gsap.fromTo(nodes[i],{x:-6},{x:0,duration:.45,ease:'power2.out',overwrite:true});
+ gsap.fromTo('article div',{y:9,opacity:.6},{y:0,opacity:1,duration:.4,overwrite:true});
+ }
+}
+prev.onclick=()=>{show(step-1);stop()};
+next.onclick=()=>{stop();show(step+1)};
+play.onclick=()=>{if(timer!==null)return stop();if(next.disabled)show(0);play.textContent='Pause';timer=setInterval(()=>show(step+1),4500)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+show(0);
+</script>
+</html>

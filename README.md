@@ -1,38 +1,88 @@
-# Enterprise Network Lab
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/network-mobile.svg">
+  <img src="./assets/network.svg" width="100%" alt="Enterprise Network Lab in Cisco Packet Tracer by Nabeel N">
+</picture>
 
-<img src="./assets/network.svg" width="100%" alt="Cisco Packet Tracer network lab">
+# Kochi HQ and TVM branch
 
-[Download the lab](https://raw.githubusercontent.com/Nabeel-N-tech/Enterprise-level-Network/main/network_project2.pkt) · [Back to Nabeel’s profile](https://github.com/Nabeel-N-tech)
+A two-site Cisco Packet Tracer lab with six labeled VLANs at headquarters, wireless guest access, an IoT gateway and a remote branch. **Can a PC at the TVM branch reach the FTP server in Kochi and receive a reply?**
 
-Open `network_project2.pkt` in Cisco Packet Tracer using **File → Open**. Save a working copy before changing device settings. Start in the **Logical** workspace and allow the links to settle in **Realtime** mode.
+**[Download the lab](https://raw.githubusercontent.com/Nabeel-N-tech/Enterprise-level-Network/main/network_project2.pkt)** · [Topology](#topology) · [Trace a packet](#trace-a-packet) · [Troubleshooting](#troubleshooting)
 
-## Follow one packet
+## Topology
 
-1. Pick two endpoints that should be able to communicate. Record the device names, IP addresses, masks and default gateways. On a simulated PC, use **Desktop → IP Configuration** or **Command Prompt →** `ipconfig /all`.
-2. Use the addresses and masks to decide whether the destination is on the local subnet. For a remote destination, identify the source gateway and check that the destination has a return path.
-3. Switch to **Simulation** mode. Filter the event list to **ARP** and **ICMP**. From the source PC, run `ping` followed by the destination IPv4 address.
-4. Use **Capture/Forward** to step through the events. Open a packet to inspect the inbound and outbound PDU details. With an empty ARP cache, look for the MAC address of the destination on a local path or the gateway on a routed path.
-5. Repeat the ping after address resolution. If it fails, record the last device that received the packet and check whether the echo request or the reply stopped there.
+[![Kochi HQ router connected to two multilayer switches and the TVM branch router. HQ access switches serve office PCs, guests, IoT devices and servers.](./assets/topology.webp)](https://github.com/Nabeel-N-tech/Enterprise-level-Network/blob/main/assets/topology.webp)
 
-## Troubleshooting by symptom
+[Open the full-size diagram](https://raw.githubusercontent.com/Nabeel-N-tech/Enterprise-level-Network/main/assets/topology.webp)
 
-Use the checks that match the devices and features in the open lab. Command support varies by simulated device.
+At Kochi HQ, one multilayer switch connects to the office and guest access switches. The other connects to the IoT and server switches. A separate router link reaches the TVM branch, where two PCs and a wireless access point share a switch.
 
-| Symptom | Where to look | What to check |
+| VLAN | Group | Devices shown |
 | --- | --- | --- |
-| Link stays down | Connected interfaces | Use `show ip interface brief` to check interface and protocol state. Confirm the cable endpoints. |
-| Local hosts cannot reach each other | Host settings and switch | Compare subnet masks and check access ports with `show vlan brief`. Look for learned source addresses with `show mac address-table`. |
-| Connectivity fails across switches | Inter-switch link | If the design uses a trunk, compare `show interfaces trunk` at both ends for the required VLAN. |
-| Gateway responds but remote host does not | Routing devices | Use `show ip route` in both directions. Check the destination host’s gateway and any applicable traffic policy. |
-| IP works but a hostname fails | Client and DNS service | Compare the client’s DNS server address with the configured service and check the requested record. |
+| 10 | Sales | 6 PCs |
+| 20 | IT Admin | 6 PCs |
+| 30 | Finance | 6 PCs |
+| 40 | Servers | DHCP, AAA and FTP servers |
+| 50 | IoT | Home gateway, motion detector, fan and air conditioner |
+| 60 | Guest | Access point and 2 laptops |
 
-## Recording a test
+The diagram shows a single link between sites. If that link goes down, no alternate path is visible. The two HQ multilayer switches serve different groups, so their presence alone does not establish failover.
 
-For each path, note the source, destination, intended behavior, observed result and the first unexpected event. A blocked path can be correct when the design requires isolation. Confirm the intended policy before treating a failed ping as a fault.
+## Trace a packet
 
-**Verification status** — The original file was checked for byte integrity. The device inventory, addressing, routing, Packet Tracer version and connectivity results have not been independently verified in the simulator. The steps above are a review guide.
+**[Open the interactive walkthrough](./walkthrough.html)** and select **Download raw file**. Open the saved HTML in a browser and press **Play**, or use **Back** and **Next**. The seven steps follow the diagram. GSAP loads from jsDelivr when online, and the controls also work without it.
 
-## File integrity
+1. **Start at TVM.** Open `network_project2.pkt` in Cisco Packet Tracer and save a working copy. In **Realtime**, let the links settle. On a branch PC, open **Desktop → Command Prompt** and run `ipconfig /all`.
+2. **Identify the destination.** Open the FTP server’s **Desktop → IP Configuration**. Record its IPv4 address, mask and gateway. Compare the PC and server networks to determine the expected next hop.
+3. **Capture the request.** Switch to **Simulation** and filter for **ARP** and **ICMP**. From the branch PC, run `ping` followed by the server’s IPv4 address. With an empty ARP cache, look for the PC resolving its local next hop.
+4. **Follow the reply.** Use **Capture/Forward** to inspect the inbound and outbound PDU details. Repeat the ping after address resolution. If it fails, record the last device to see the request or reply.
+5. **Check the service separately.** If FTP access is intended, test it with a lab account. An ICMP reply alone cannot confirm that FTP is running.
+
+## Troubleshooting
+
+<details>
+<summary><strong>Link stays down</strong></summary>
+
+**Connected interfaces** — Use `show ip interface brief` to check interface and protocol state. Confirm the cable endpoints.
+
+</details>
+
+<details>
+<summary><strong>Local hosts cannot reach each other</strong></summary>
+
+**Host settings and switch** — Compare subnet masks and check access ports with `show vlan brief`. Look for learned source addresses with `show mac address-table`.
+
+</details>
+
+<details>
+<summary><strong>Connectivity fails across switches</strong></summary>
+
+**Inter-switch link** — If the design uses a trunk, compare `show interfaces trunk` at both ends for the required VLAN.
+
+</details>
+
+<details>
+<summary><strong>Gateway responds but remote host does not</strong></summary>
+
+**Routing devices** — Use `show ip route` in both directions. Check the destination host’s gateway and any applicable traffic policy.
+
+</details>
+
+<details>
+<summary><strong>IP works but a hostname fails</strong></summary>
+
+**Client and DNS service** — Compare the client’s DNS server address with the configured service and check the requested record.
+
+</details>
+
+## Validation
+
+The VLAN labels and device counts come from the screenshot. The uploaded file matches the original byte for byte. Addressing, port assignments, routing, access policies and service availability still need testing in Packet Tracer.
+
+For each test, record the source, destination, expected policy, observed result and first unexpected event. Include a guest-to-server test to check whether access matches the intended guest policy.
+
+<details>
+<summary>File size and SHA-256 checksum</summary>
 
 `network_project2.pkt` · 166,875 bytes
 
@@ -41,3 +91,9 @@ SHA-256
 ```text
 68ae4b51549fcfab503b02a6ae8db079b9ec42336fb7a72f136f29c23b48c580
 ```
+
+</details>
+
+---
+
+**[Nabeel N](https://github.com/Nabeel-N-tech)** · Junior Network Engineer
