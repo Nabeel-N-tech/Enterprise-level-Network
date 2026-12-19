@@ -1,41 +1,72 @@
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="600" height="540" viewBox="0 0 600 540" role="img">
-<title>Enterprise Network Lab · Cisco Packet Tracer</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="734" viewBox="0 0 640 734">
+<title>Enterprise Network Lab · Kochi HQ and TVM branch · Nabeel N</title>
 <style>
-text {font-family:Arial,"Liberation Sans",sans-serif;fill:#f1f6ff;font-weight:700}
-.tag {font-family:monospace;font-size:20px;letter-spacing:2px;fill:#62efd2}
-.flow {animation:travel 5s linear infinite}
-@keyframes travel {to{stroke-dashoffset:-600}}
-@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+text{font-family:"Courier New",monospace;fill:#f3f4ed;font-weight:bold;font-size:20px;letter-spacing:1.5px}
+.fly{animation:orbit 9s linear infinite}
+@keyframes orbit{to{stroke-dashoffset:-1200}}
+.breathe{animation:signal 3s ease-in-out infinite}
+@keyframes signal{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.fly,.breathe{animation:none}}
 </style>
 <defs>
-<linearGradient id="sky" x2="1" y2=".45"><stop stop-color="#070f21"/><stop offset="1" stop-color="#182449"/></linearGradient>
-<linearGradient id="face" x2=".3" y2="1"><stop stop-color="#435899"/><stop offset="1" stop-color="#1c3561"/></linearGradient>
-<pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#768ccd" opacity=".24"/></pattern>
-<g id="switch" stroke-linejoin="round" stroke-width="1.8">
-<path d="M-88 0L0 42L88 0V23L0 66L-88 23Z" fill="#0d1936" stroke="#8c9cd9"/>
-<path d="M-88 0L0 -42L88 0L0 42Z" fill="url(#face)" stroke="#a6baff"/>
-<path d="M-32 0L9 -19M-7 -19H9L5 -10M32 0L-9 19M7 19H-9L-5 10" stroke="#70f6de" stroke-width="4" fill="none"/>
-<path d="M-76 17L-12 48" stroke="#58ebcd" stroke-width="6" stroke-dasharray="7 5"/>
-<path d="M13 47L74 17" stroke="#8299cd" stroke-width="5" stroke-dasharray="5 4"/>
-</g>
+<radialGradient id="sky"><stop stop-color="#313d5e"/><stop offset="1" stop-color="#0c1017"/></radialGradient>
+<radialGradient id="sphere" cx=".32" cy=".32" r=".72"><stop stop-color="#30446c"/><stop offset=".7" stop-color="#151e32"/><stop offset="1" stop-color="#090e16"/></radialGradient>
+<clipPath id="clip"><rect width="640" height="734" rx="24"/></clipPath>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 4V0H4" fill="none" stroke="#becfff" opacity=".26"/></pattern>
 </defs>
-<rect width="100%" height="100%" rx="24" fill="url(#sky)"/>
-<rect width="100%" height="100%" rx="24" fill="url(#dot)"/>
-<g transform="translate(40 54)">
-<text class="tag">CISCO PACKET TRACER</text>
-<g font-size="76" letter-spacing="-3">
-<text y="88">Enterprise</text>
-<text y="164">Network <tspan fill="#64efd2">Lab</tspan></text>
+<g clip-path="url(#clip)">
+<rect width="100%" height="100%" fill="#0c1017"/>
+<g transform="translate(320 537) scale(.94)">
+<circle r="340" fill="url(#sky)"/>
+<rect x="-340" y="-340" width="680" height="680" fill="url(#grid)"/>
+<g transform="rotate(-22)">
+<ellipse rx="271" ry="89" fill="none" stroke="#daff63" opacity=".8" stroke-width="1.7"/>
+<circle r="173" fill="url(#sphere)" stroke="#9caff7" stroke-width="2"/>
+<g stroke="#9aafff" fill="none" opacity=".67" stroke-width="1.25">
+<ellipse rx="22.6" ry="173"/>
+<ellipse rx="44.8" ry="173"/>
+<ellipse rx="66.2" ry="173"/>
+<ellipse rx="86.5" ry="173"/>
+<ellipse rx="105.3" ry="173"/>
+<ellipse rx="122.3" ry="173"/>
+<ellipse rx="137.3" ry="173"/>
+<ellipse rx="149.8" ry="173"/>
+<ellipse rx="159.8" ry="173"/>
+<ellipse rx="167.1" ry="173"/>
+<ellipse rx="171.5" ry="173"/>
+<ellipse cy="-165.7" rx="27.1" ry="6.5"/>
+<ellipse cy="-159.6" rx="53.5" ry="12.8"/>
+<ellipse cy="-149.5" rx="78.5" ry="18.8"/>
+<ellipse cy="-135.8" rx="101.7" ry="24.4"/>
+<ellipse cy="-118.7" rx="122.3" ry="29.4"/>
+<ellipse cy="-98.6" rx="140.0" ry="33.6"/>
+<ellipse cy="-76.2" rx="154.1" ry="37.0"/>
+<ellipse cy="-51.9" rx="164.5" ry="39.5"/>
+<ellipse cy="-26.3" rx="170.9" ry="41.0"/>
+<ellipse cy="0.0" rx="173.0" ry="41.5"/>
+<ellipse cy="26.3" rx="170.9" ry="41.0"/>
+<ellipse cy="51.9" rx="164.5" ry="39.5"/>
+<ellipse cy="76.2" rx="154.1" ry="37.0"/>
+<ellipse cy="98.6" rx="140.0" ry="33.6"/>
+<ellipse cy="118.7" rx="122.3" ry="29.4"/>
+<ellipse cy="135.8" rx="101.7" ry="24.4"/>
+<ellipse cy="149.5" rx="78.5" ry="18.8"/>
+<ellipse cy="159.6" rx="53.5" ry="12.8"/>
+<ellipse cy="165.7" rx="27.1" ry="6.5"/>
 </g>
-<text y="213" style="font-size:21px;fill:#c4cfee;letter-spacing:1px">NABEEL N  /  NETWORK ENGINEERING</text>
+<path d="M-271 0A271 89 0 0 0 271 0" fill="none" stroke="#dbff61" stroke-width="3"/>
+<path d="M-271 0A271 89 0 0 0 271 0" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 299" class="fly"/>
+<path d="M-123 13Q3 -174 119 -15" fill="none" stroke="#dcff68" stroke-width="3" stroke-dasharray="7 6"/>
+<g transform="translate(-123 13)"><circle r="22" fill="#d9ff60" opacity=".22" class="breathe"/><circle r="8" stroke="#121826" stroke-width="3" fill="#daff63"/></g><g transform="translate(119 -15)"><circle r="22" fill="#d9ff60" opacity=".22" class="breathe"/><circle r="8" stroke="#121826" stroke-width="3" fill="#daff63"/></g>
 </g>
-<g transform="translate(300 396) scale(.89)">
-<g fill="none" stroke-width="3" stroke-linejoin="round">
-<path d="M-241 32L-127 88L0 27L127 88L241 32M-241 -40L-127 -96L0 -35L127 -96L241 -40" stroke="#506799"/>
-<path d="M-241 32L-127 88L0 27L127 88L241 32" stroke="#65f5cf" stroke-dasharray="22 178" class="flow"/>
-<path d="M-241 -40L-127 -96L0 -35L127 -96L241 -40" stroke="#bc9dff" stroke-dasharray="22 178" class="flow" style="animation-direction:reverse"/>
+<path d="M-211 -138h32m-16 -16v32M168 144h22m-11 -11v22" stroke="#e6edff" stroke-width="2"/>
 </g>
-<use xlink:href="#switch" transform="translate(0 45)"/><use xlink:href="#switch" transform="translate(0 -3)"/><use xlink:href="#switch" transform="translate(0 -51)"/>
-<g transform="translate(-194 -4) scale(.59)"><use xlink:href="#switch"/></g><g transform="translate(194 -4) scale(.59)"><use xlink:href="#switch"/></g>
+<g transform="translate(42 52) scale(.89)">
+<g fill="#d8ff62"><path d="M0 0L9 -23H18L9 0ZM15 0L24 -23H33L24 0ZM30 0L39 -23H48L39 0Z"/></g>
+<text x="67" y="-3" style="fill:#d8ff62">CISCO PACKET TRACER</text>
+<g transform="translate(-6 119) scale(.102 -.102)" fill="#f6f6ee"><path transform="translate(0)" d="M66 0V700H516V580H198V413H488V293H198V120H522V0Z"/><path transform="translate(512)" d="M70 0V496H194V431H212Q224 457 257.0 480.5Q290 504 357 504Q415 504 458.5 477.5Q502 451 526.0 404.5Q550 358 550 296V0H424V286Q424 342 396.5 370.0Q369 398 318 398Q260 398 228.0 359.5Q196 321 196 252V0Z"/><path transform="translate(1086)" d="M260 0Q211 0 180.5 30.5Q150 61 150 112V392H26V496H150V650H276V496H412V392H276V134Q276 104 304 104H400V0Z"/><path transform="translate(1500)" d="M296 -14Q222 -14 165.5 17.5Q109 49 77.5 106.5Q46 164 46 242V254Q46 332 77.0 389.5Q108 447 164.0 478.5Q220 510 294 510Q367 510 421.0 477.5Q475 445 505.0 387.5Q535 330 535 254V211H174Q176 160 212.0 128.0Q248 96 300 96Q353 96 378.0 119.0Q403 142 416 170L519 116Q505 90 478.5 59.5Q452 29 408.0 7.5Q364 -14 296 -14ZM175 305H407Q403 348 372.5 374.0Q342 400 293 400Q242 400 212.0 374.0Q182 348 175 305Z"/><path transform="translate(2035)" d="M70 0V496H194V440H212Q223 470 248.5 484.0Q274 498 308 498H368V386H306Q258 386 227.0 360.5Q196 335 196 282V0Z"/><path transform="translate(2389)" d="M70 -200V496H194V436H212Q229 465 265.0 487.5Q301 510 368 510Q428 510 479.0 480.5Q530 451 561.0 394.0Q592 337 592 256V240Q592 159 561.0 102.0Q530 45 479.0 15.5Q428 -14 368 -14Q323 -14 292.5 -3.5Q262 7 243.5 23.5Q225 40 214 57H196V-200ZM330 96Q389 96 427.5 133.5Q466 171 466 243V253Q466 325 427.0 362.5Q388 400 330 400Q272 400 233.0 362.5Q194 325 194 253V243Q194 171 233.0 133.5Q272 96 330 96Z"/><path transform="translate(2985)" d="M70 0V496H194V440H212Q223 470 248.5 484.0Q274 498 308 498H368V386H306Q258 386 227.0 360.5Q196 335 196 282V0Z"/><path transform="translate(3339)" d="M70 0V496H196V0ZM133 554Q99 554 75.5 576.0Q52 598 52 634Q52 670 75.5 692.0Q99 714 133 714Q168 714 191.0 692.0Q214 670 214 634Q214 598 191.0 576.0Q168 554 133 554Z"/><path transform="translate(3563)" d="M276 -14Q179 -14 117.0 28.0Q55 70 42 148L158 178Q165 143 181.5 123.0Q198 103 222.5 94.5Q247 86 276 86Q320 86 341.0 101.5Q362 117 362 140Q362 163 342.0 175.5Q322 188 278 196L250 201Q198 211 155.0 228.5Q112 246 86.0 277.0Q60 308 60 357Q60 431 114.0 470.5Q168 510 256 510Q339 510 394.0 473.0Q449 436 466 376L349 340Q341 378 316.5 394.0Q292 410 256 410Q220 410 201.0 397.5Q182 385 182 363Q182 339 202.0 327.5Q222 316 256 310L284 305Q340 295 385.5 278.5Q431 262 457.5 231.5Q484 201 484 149Q484 71 427.5 28.5Q371 -14 276 -14Z"/><path transform="translate(4045)" d="M296 -14Q222 -14 165.5 17.5Q109 49 77.5 106.5Q46 164 46 242V254Q46 332 77.0 389.5Q108 447 164.0 478.5Q220 510 294 510Q367 510 421.0 477.5Q475 445 505.0 387.5Q535 330 535 254V211H174Q176 160 212.0 128.0Q248 96 300 96Q353 96 378.0 119.0Q403 142 416 170L519 116Q505 90 478.5 59.5Q452 29 408.0 7.5Q364 -14 296 -14ZM175 305H407Q403 348 372.5 374.0Q342 400 293 400Q242 400 212.0 374.0Q182 348 175 305Z"/></g>
+<g transform="translate(-6 221) scale(.102 -.102)" fill="#dbff64"><path transform="translate(0)" d="M66 0V700H317L456 90H474V700H604V0H353L214 610H196V0Z"/><path transform="translate(628)" d="M296 -14Q222 -14 165.5 17.5Q109 49 77.5 106.5Q46 164 46 242V254Q46 332 77.0 389.5Q108 447 164.0 478.5Q220 510 294 510Q367 510 421.0 477.5Q475 445 505.0 387.5Q535 330 535 254V211H174Q176 160 212.0 128.0Q248 96 300 96Q353 96 378.0 119.0Q403 142 416 170L519 116Q505 90 478.5 59.5Q452 29 408.0 7.5Q364 -14 296 -14ZM175 305H407Q403 348 372.5 374.0Q342 400 293 400Q242 400 212.0 374.0Q182 348 175 305Z"/><path transform="translate(1163)" d="M260 0Q211 0 180.5 30.5Q150 61 150 112V392H26V496H150V650H276V496H412V392H276V134Q276 104 304 104H400V0Z"/><path transform="translate(1577)" d="M110 0 40 496H165L209 85H227L291 496H493L557 85H575L619 496H744L674 0H465L401 411H383L319 0Z"/><path transform="translate(2319)" d="M306 -14Q232 -14 173.0 16.0Q114 46 80.0 103.0Q46 160 46 240V256Q46 336 80.0 393.0Q114 450 173.0 480.0Q232 510 306 510Q380 510 439.0 480.0Q498 450 532.0 393.0Q566 336 566 256V240Q566 160 532.0 103.0Q498 46 439.0 16.0Q380 -14 306 -14ZM306 98Q364 98 402.0 135.5Q440 173 440 243V253Q440 323 402.5 360.5Q365 398 306 398Q248 398 210.0 360.5Q172 323 172 253V243Q172 173 210.0 135.5Q248 98 306 98Z"/><path transform="translate(2889)" d="M70 0V496H194V440H212Q223 470 248.5 484.0Q274 498 308 498H368V386H306Q258 386 227.0 360.5Q196 335 196 282V0Z"/><path transform="translate(3243)" d="M70 0V700H196V313H214L378 496H542L313 256L550 0H388L214 197H196V0Z"/><path transform="translate(3977)" d="M66 0V700H198V120H518V0Z"/><path transform="translate(4477)" d="M224 -14Q171 -14 129.0 4.5Q87 23 62.5 58.5Q38 94 38 145Q38 196 62.5 230.5Q87 265 130.5 282.5Q174 300 230 300H366V328Q366 363 344.0 385.5Q322 408 274 408Q227 408 204.0 386.5Q181 365 174 331L58 370Q70 408 96.5 439.5Q123 471 167.5 490.5Q212 510 276 510Q374 510 431.0 461.0Q488 412 488 319V134Q488 104 516 104H556V0H472Q435 0 411.0 18.0Q387 36 387 66V67H368Q364 55 350.0 35.5Q336 16 306.0 1.0Q276 -14 224 -14ZM246 88Q299 88 332.5 117.5Q366 147 366 196V206H239Q204 206 184.0 191.0Q164 176 164 149Q164 122 185.0 105.0Q206 88 246 88Z"/><path transform="translate(5013)" d="M368 -14Q301 -14 265.0 9.0Q229 32 212 60H194V0H70V700H196V439H214Q225 457 243.5 473.0Q262 489 292.5 499.5Q323 510 368 510Q428 510 479.0 480.5Q530 451 561.0 394.0Q592 337 592 256V240Q592 159 561.0 102.0Q530 45 479.0 15.5Q428 -14 368 -14ZM330 96Q388 96 427.0 133.5Q466 171 466 243V253Q466 325 427.5 362.5Q389 400 330 400Q272 400 233.0 362.5Q194 325 194 253V243Q194 171 233.0 133.5Q272 96 330 96Z"/></g>
+<text y="283">KOCHI HQ</text><path d="M128 276h117m-10 -7l10 7 -10 7M138 269l-10 7 10 7" stroke="#d8ff62" stroke-width="2" fill="none"/><text x="266" y="283">TVM BRANCH</text>
+<text y="339" style="fill:#a4b3c8;font-size:18px">NABEEL N   /   NETWORK ENGINEERING</text>
 </g>
-</svg>
+</g></svg>

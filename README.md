@@ -3,19 +3,36 @@
   <img src="./assets/network.svg" width="100%" alt="Enterprise Network Lab in Cisco Packet Tracer by Nabeel N">
 </picture>
 
-# Kochi HQ and TVM branch
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Nabeel-N-tech/Enterprise-level-Network/main/network_project2.pkt"><img width="194" src="./assets/download.svg" alt="Download the .pkt lab"></a>
+  <a href="./walkthrough.html"><img width="194" src="./assets/walkthrough.svg" alt="View the walkthrough file"></a>
+</p>
 
-A two-site Cisco Packet Tracer lab with six labeled VLANs at headquarters, wireless guest access, an IoT gateway and a remote branch. **Can a PC at the TVM branch reach the FTP server in Kochi and receive a reply?**
+# From TVM to Kochi
 
-**[Download the lab](https://raw.githubusercontent.com/Nabeel-N-tech/Enterprise-level-Network/main/network_project2.pkt)** · [Topology](#topology) · [Trace a packet](#trace-a-packet) · [Troubleshooting](#troubleshooting)
+Can a PC at the TVM branch reach the FTP server at Kochi headquarters and get a reply? Follow the packet across **two sites**, then check how the HQ network separates **six VLANs** across four access switches.
+
+[Topology](#topology) · [VLANs](#vlans) · [Trace a packet](#trace-a-packet) · [Troubleshooting](#troubleshooting)
 
 ## Topology
 
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/map-mobile.svg">
+  <img src="./assets/map.svg" width="100%" alt="TVM connects to Kochi by one router link. One HQ multilayer switch serves Sales, IT Admin, Finance and guests. The other serves IoT and the servers.">
+</picture>
+
+[View the original Packet Tracer screenshot ↗](https://raw.githubusercontent.com/Nabeel-N-tech/Enterprise-level-Network/main/assets/topology.webp)
+
+<details>
+<summary><strong>Inspect the original device layout</strong></summary>
+
 [![Kochi HQ router connected to two multilayer switches and the TVM branch router. HQ access switches serve office PCs, guests, IoT devices and servers.](./assets/topology.webp)](https://github.com/Nabeel-N-tech/Enterprise-level-Network/blob/main/assets/topology.webp)
 
-[Open the full-size diagram](https://raw.githubusercontent.com/Nabeel-N-tech/Enterprise-level-Network/main/assets/topology.webp)
+</details>
 
-At Kochi HQ, one multilayer switch connects to the office and guest access switches. The other connects to the IoT and server switches. A separate router link reaches the TVM branch, where two PCs and a wireless access point share a switch.
+**What happens if the link fails?** The diagram shows a single connection between sites. The two HQ multilayer switches serve different groups. Neither provides a second route to TVM in this layout.
+
+## VLANs
 
 | VLAN | Group | Devices shown |
 | --- | --- | --- |
@@ -26,11 +43,9 @@ At Kochi HQ, one multilayer switch connects to the office and guest access switc
 | 50 | IoT | Home gateway, motion detector, fan and air conditioner |
 | 60 | Guest | Access point and 2 laptops |
 
-The diagram shows a single link between sites. If that link goes down, no alternate path is visible. The two HQ multilayer switches serve different groups, so their presence alone does not establish failover.
-
 ## Trace a packet
 
-**[Open the interactive walkthrough](./walkthrough.html)** and select **Download raw file**. Open the saved HTML in a browser and press **Play**, or use **Back** and **Next**. The seven steps follow the diagram. GSAP loads from jsDelivr when online, and the controls also work without it.
+**[Download the seven-step walkthrough](https://github.com/Nabeel-N-tech/Enterprise-level-Network/raw/refs/heads/main/walkthrough.html)** and open the HTML file in your browser. Press **Play** or step through the path with **Back** and **Next**. The animation illustrates the expected path. Use Packet Tracer to test what actually happens.
 
 1. **Start at TVM.** Open `network_project2.pkt` in Cisco Packet Tracer and save a working copy. In **Realtime**, let the links settle. On a branch PC, open **Desktop → Command Prompt** and run `ipconfig /all`.
 2. **Identify the destination.** Open the FTP server’s **Desktop → IP Configuration**. Record its IPv4 address, mask and gateway. Compare the PC and server networks to determine the expected next hop.
@@ -75,7 +90,7 @@ The diagram shows a single link between sites. If that link goes down, no altern
 
 </details>
 
-## Validation
+## Lab notes
 
 The VLAN labels and device counts come from the screenshot. The uploaded file matches the original byte for byte. Addressing, port assignments, routing, access policies and service availability still need testing in Packet Tracer.
 
@@ -96,4 +111,4 @@ SHA-256
 
 ---
 
-**[Nabeel N](https://github.com/Nabeel-N-tech)** · Junior Network Engineer
+[↑ Back to the overview](#from-tvm-to-kochi) · **[Nabeel N](https://github.com/Nabeel-N-tech)** · Junior Network Engineer
