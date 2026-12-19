@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 184" width="1080" height="184" role="img">
+<title>Cisco Packet Tracer</title>
+<style>
+text{font-family:Arial,"Liberation Sans",sans-serif;fill:white;font-size:48px;font-weight:700;letter-spacing:-1.6px}
+.small{font-family:monospace;font-size:20px;letter-spacing:2px;fill:#65f5cf}
+.move{animation:beat 6s linear infinite}@keyframes beat{to{stroke-dashoffset:-404}}
+@media(prefers-reduced-motion:reduce){.move{animation:none}}
+</style>
+<defs>
+<linearGradient id="bg"><stop stop-color="#080e1e"/><stop offset="1" stop-color="#20204a"/></linearGradient>
+<linearGradient id="line"><stop stop-color="#ac89ff"/><stop offset="1" stop-color="#65f5cf"/></linearGradient>
+<clipPath id="crop"><rect width="1080" height="184" rx="22"/></clipPath>
+</defs>
+<g clip-path="url(#crop)">
+<rect width="1080" height="184" fill="url(#bg)"/>
+<g fill="none" stroke="url(#line)" stroke-width="3">
+<path d="M644 92L742 36L870 92L987 35M644 92L742 149L870 92L987 149M742 36V149M987 35V149"/>
+<path class="move" stroke="#fff" stroke-dasharray="12 190" d="M644 92L742 36L870 92L987 149"/>
+</g>
+<g fill="#141c36" stroke="#68f2d2" stroke-width="4">
+<circle cx="644" cy="92" r="11"/><circle cx="742" cy="36" r="11"/><circle cx="742" cy="149" r="11"/><circle cx="987" cy="35" r="11"/><circle cx="987" cy="149" r="11"/>
+<rect x="853" y="75" width="34" height="34" rx="9" stroke="#af93ff"/></g>
+<text x="44" y="71" class="small">ENTERPRISE NETWORK LAB</text>
+<text x="42" y="132">Cisco Packet Tracer</text>
+</g>
+</svg>
